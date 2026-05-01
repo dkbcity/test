@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CryptoInfo — информационный портал о криптовалютах, блокчейне и цифровых активах. Простыми словами о Bitcoin, Ethereum, стейблкоинах и технологии распределённого реестра.">
+  <title>CryptoInfo — Что такое криптовалюта и цифровые активы</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50:  '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              300: '#93c5fd',
+              400: '#60a5fa',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              900: '#1e3a8a',
+            }
+          },
+          animation: {
+            'fade-up': 'fadeUp 0.6s ease-out forwards',
+            'float': 'float 6s ease-in-out infinite',
+            'gradient': 'gradient 8s ease infinite',
+            'ticker': 'ticker 40s linear infinite',
+          },
+          keyframes: {
+            fadeUp: {
+              '0%': { opacity: '0', transform: 'translateY(20px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' }
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-15px)' }
+            },
+            gradient: {
+              '0%, 100%': { 'background-position': '0% 50%' },
+              '50%': { 'background-position': '100% 50%' }
+            },
+            ticker: {
+              '0%': { transform: 'translateX(0)' },
+              '100%': { transform: 'translateX(-50%)' }
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+
+    .mesh-bg {
+      background-color: #ffffff;
+      background-image:
+        radial-gradient(at 12% 18%, rgba(59,130,246,0.18) 0, transparent 50%),
+        radial-gradient(at 88% 12%, rgba(14,165,233,0.16) 0, transparent 50%),
+        radial-gradient(at 75% 85%, rgba(139,92,246,0.14) 0, transparent 50%),
+        radial-gradient(at 20% 90%, rgba(34,197,94,0.10) 0, transparent 50%);
+    }
+    .dark .mesh-bg {
+      background-color: #0b1020;
+      background-image:
+        radial-gradient(at 12% 18%, rgba(59,130,246,0.25) 0, transparent 50%),
+        radial-gradient(at 88% 12%, rgba(14,165,233,0.22) 0, transparent 50%),
+        radial-gradient(at 75% 85%, rgba(139,92,246,0.20) 0, transparent 50%),
+        radial-gradient(at 20% 90%, rgba(34,197,94,0.12) 0, transparent 50%);
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #2563eb, #0ea5e9, #8b5cf6, #2563eb);
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradient 8s ease infinite;
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: saturate(180%) blur(14px);
+      -webkit-backdrop-filter: saturate(180%) blur(14px);
+    }
+    .dark .glass {
+      background: rgba(11, 16, 32, 0.75);
+    }
+
+    .card {
+      transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px -20px rgba(37, 99, 235, .25);
+      border-color: rgba(37, 99, 235, .4);
+    }
+
+    .reveal { opacity: 0; transform: translateY(24px); transition: all .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    .ticker-track { display: flex; width: max-content; animation: ticker 40s linear infinite; }
+    .ticker-track:hover { animation-play-state: paused; }
+
+    details > summary { list-style: none; cursor: pointer; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] .faq-icon { transform: rotate(45deg); }
+    .faq-icon { transition: transform .3s ease; }
+
+    .step-line::before {
+      content: ''; position: absolute; left: 1.4rem; top: 3rem; bottom: -1rem;
+      width: 2px; background: linear-gradient(to bottom, #3b82f6, transparent);
+    }
+    .step-line:last-child::before { display: none; }
+
+    .scroll-progress {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+      background: linear-gradient(90deg, #2563eb, #0ea5e9, #8b5cf6);
+      z-index: 60; transition: width .1s ease;
+    }
+
+    /* hide scrollbars on ticker */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      color: white; transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -10px rgba(37,99,235,.6); }
+  </style>
+</head>
+<body class="bg-white dark:bg-[#0b1020] text-slate-800 dark:text-slate-200 antialiased">
+
+  <!-- SCROLL PROGRESS -->
+  <div id="scrollProgress" class="scroll-progress"></div>
+
+  <!-- HEADER -->
+  <header id="siteHeader" class="fixed top-0 inset-x-0 z-50 border-b border-slate-200/60 dark:border-white/10 glass">
+    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-brand-600 to-sky-500 grid place-items-center text-white font-bold text-lg shadow-lg shadow-brand-500/30 group-hover:scale-105 transition">
+          <i class="fa-solid fa-link-slash"></i>
+        </div>
+        <div class="leading-tight">
+          <div class="text-lg font-bold text-slate-900 dark:text-white">CryptoInfo</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 -mt-0.5">Информационный портал</div>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-1 text-sm font-medium">
+        <a href="#what-is" class="px-3 py-2 rounded-lg text-slate-700 dark:text-slate-300 hover:bg-brand-50 dark:hover:bg-white/5 hover:text-brand-700 dark:hover:text-brand-400 transition">Что такое криптовалюта</a>
+        <a href="#assets" class="px-3 py-2 rounded-lg text-slate-700 dark:text-slate-300 hover:bg-brand-50 dark:hover:bg-white/5 hover:text-brand-700 dark:hover:text-brand-400 transition">Цифровые активы</a>
+        <a href="#blockchain" class="px-3 py-2 rounded-lg text-slate-700 dark:text-slate-300 hover:bg-brand-50 dark:hover:bg-white/5 hover:text-brand-700 dark:hover:text-brand-400 transition">Как работает блокчейн</a>
+        <a href="#faq" class="px-3 py-2 rounded-lg text-slate-700 dark:text-slate-300 hover:bg-brand-50 dark:hover:bg-white/5 hover:text-brand-700 dark:hover:text-brand-400 transition">Вопросы и ответы</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="themeToggle" class="w-10 h-10 grid place-items-center rounded-xl border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/5 transition" aria-label="Сменить тему">
+          <i class="fa-solid fa-moon dark:hidden"></i>
+          <i class="fa-solid fa-sun hidden dark:inline"></i>
+        </button>
+        <a href="#what-is" class="hidden sm:inline-flex btn-primary px-4 py-2 rounded-xl text-sm font-semibold">Начать изучение</a>
+        <button id="mobileMenuBtn" class="lg:hidden w-10 h-10 grid place-items-center rounded-xl border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/5" aria-label="Меню">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="lg:hidden hidden border-t border-slate-200/60 dark:border-white/10 bg-white dark:bg-[#0b1020]">
+      <nav class="px-6 py-4 flex flex-col gap-1 text-sm font-medium">
+        <a href="#what-is" class="mobile-link px-3 py-3 rounded-lg hover:bg-brand-50 dark:hover:bg-white/5">Что такое криптовалюта</a>
+        <a href="#assets" class="mobile-link px-3 py-3 rounded-lg hover:bg-brand-50 dark:hover:bg-white/5">Цифровые активы</a>
+        <a href="#blockchain" class="mobile-link px-3 py-3 rounded-lg hover:bg-brand-50 dark:hover:bg-white/5">Как работает блокчейн</a>
+        <a href="#faq" class="mobile-link px-3 py-3 rounded-lg hover:bg-brand-50 dark:hover:bg-white/5">Вопросы и ответы</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="top" class="mesh-bg relative pt-28 pb-20 overflow-hidden">
+    <!-- Floating tokens -->
+    <div class="pointer-events-none absolute inset-0 overflow-hidden">
+      <div class="absolute top-24 left-8 text-6xl text-brand-500/20 animate-float">₿</div>
+      <div class="absolute top-40 right-12 text-7xl text-purple-500/20 animate-float" style="animation-delay: 1.5s;">⟠</div>
+      <div class="absolute bottom-16 left-1/4 text-5xl text-sky-500/20 animate-float" style="animation-delay: 3s;">◎</div>
+      <div class="absolute bottom-24 right-1/5 text-6xl text-emerald-500/20 animate-float" style="animation-delay: 2s;">$</div>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-6 text-center">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-brand-200 dark:border-brand-500/30 bg-white/70 dark:bg-white/5 text-xs font-medium text-brand-700 dark:text-brand-300 backdrop-blur">
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+        </span>
+        Только информационный ресурс — без рекламы и продаж
+      </div>
+
+      <h1 class="mt-6 text-4xl md:text-6xl font-extrabold leading-tight text-slate-900 dark:text-white">
+        Что такое <span class="gradient-text">криптовалюта</span>?<br class="hidden sm:block">
+        Простыми словами о&nbsp;цифровых активах
+      </h1>
+      <p class="mt-6 text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
+        Разбираемся в технологии блокчейн, видах токенов и принципах работы децентрализованных сетей —
+        в одном понятном гиде без воды и инвестиционных советов.
+      </p>
+
+      <div class="mt-9 flex flex-wrap items-center justify-center gap-3">
+        <a href="#what-is" class="btn-primary px-6 py-3 rounded-2xl font-semibold shadow-lg shadow-brand-500/20">
+          <i class="fa-solid fa-book-open mr-2"></i> Начать изучение
+        </a>
+        <a href="#assets" class="px-6 py-3 rounded-2xl font-semibold border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 hover:bg-slate-50 dark:hover:bg-white/10 transition">
+          <i class="fa-solid fa-coins mr-2 text-brand-500"></i> Виды активов
+        </a>
+      </div>
+
+      <!-- STATS -->
+      <div class="mt-14 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
+        <div class="rounded-2xl bg-white/80 dark:bg-white/5 border border-slate-200/70 dark:border-white/10 p-5 backdrop-blur">
+          <div class="text-2xl font-bold text-slate-900 dark:text-white" id="stat-coins">10 000+</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Цифровых активов в мире</div>
+        </div>
+        <div class="rounded-2xl bg-white/80 dark:bg-white/5 border border-slate-200/70 dark:border-white/10 p-5 backdrop-blur">
+          <div class="text-2xl font-bold text-slate-900 dark:text-white">2009</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Год запуска Bitcoin</div>
+        </div>
+        <div class="rounded-2xl bg-white/80 dark:bg-white/5 border border-slate-200/70 dark:border-white/10 p-5 backdrop-blur">
+          <div class="text-2xl font-bold text-slate-900 dark:text-white">~10 мин</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Среднее время блока BTC</div>
+        </div>
+        <div class="rounded-2xl bg-white/80 dark:bg-white/5 border border-slate-200/70 dark:border-white/10 p-5 backdrop-blur">
+          <div class="text-2xl font-bold text-slate-900 dark:text-white">21 млн</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Максимум монет BTC</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVE PRICE TICKER -->
+  <section class="border-y border-slate-200/70 dark:border-white/10 bg-white dark:bg-[#0b1020]">
+    <div class="relative overflow-hidden">
+      <div id="tickerTrack" class="ticker-track py-3 text-sm font-mono">
+        <!-- filled by JS -->
+        <div class="px-6 text-slate-400">Загрузка курсов…</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT IS CRYPTO -->
+  <section id="what-is" class="py-24 bg-slate-50 dark:bg-[#0b1020]">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="max-w-3xl mx-auto text-center reveal">
+        <div class="inline-block text-xs font-semibold text-brand-700 dark:text-brand-400 tracking-wider uppercase mb-3">Раздел 1</div>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white">Что такое криптовалюта</h2>
+        <p class="mt-4 text-lg text-slate-600 dark:text-slate-400">
+          Криптовалюта — это цифровой актив, существующий в децентрализованной сети.
+          Все операции защищены криптографией и записываются в распределённый реестр — блокчейн.
+        </p>
+      </div>
+
+      <div class="mt-14 grid lg:grid-cols-3 gap-6">
+        <div class="card rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 p-7 reveal">
+          <div class="w-12 h-12 grid place-items-center rounded-2xl bg-brand-50 dark:bg-brand-500/10 text-brand-600 dark:text-brand-400 text-xl">
+            <i class="fa-solid fa-network-wired"></i>
+          </div>
+          <h3 class="mt-5 text-lg font-semibold text-slate-900 dark:text-white">Децентрализация</h3>
+          <p class="mt-2 text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+            Сеть работает без единого центра управления. Тысячи независимых узлов синхронизируют данные между собой.
+          </p>
+        </div>
+        <div class="card rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 p-7 reveal">
+          <div class="w-12 h-12 grid place-items-center rounded-2xl bg-purple-50 dark:bg-purple-500/10 text-purple-600 dark:text-purple-400 text-xl">
+            <i class="fa-solid fa-key"></i>
+          </div>
+          <h3 class="mt-5 text-lg font-semibold text-slate-900 dark:text-white">Криптография</h3>
+          <p class="mt-2 text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+            Каждая транзакция подписывается приватным ключом. Без него никто не может распоряжаться активами в кошельке.
+          </p>
+        </div>
+        <div class="card rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 p-7 reveal">
+          <div class="w-12 h-12 grid place-items-center rounded-2xl bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xl">
+            <i class="fa-solid fa-eye"></i>
+          </div>
+          <h3 class="mt-5 text-lg font-semibold text-slate-900 dark:text-white">Прозрачность</h3>
+          <p class="mt-2 text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+            История операций общедоступна. Любой может проверить транзакцию через публичный обозреватель блоков.
+          </p>
+        </div>
+      </div>
+
+      <!-- Timeline -->
+      <div class="mt-20 max-w-3xl mx-auto reveal">
+        <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-8 text-center">Краткая история</h3>
+        <div class="space-y-8">
+          <div class="step-line relative pl-16">
+            <div class="absolute left-0 top-0 w-12 h-12 rounded-2xl bg-brand-600 text-white grid place-items-center font-bold shadow-lg shadow-brand-500/30">2008</div>
+            <h4 class="font-semibold text-slate-900 dark:text-white">Whitepaper Bitcoin</h4>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Сатоси Накамото публикует документ «Bitcoin: A Peer-to-Peer Electronic Cash System».</p>
+          </div>
+          <div class="step-line relative pl-16">
+            <div class="absolute left-0 top-0 w-12 h-12 rounded-2xl bg-sky-500 text-white grid place-items-center font-bold shadow-lg shadow-sky-500/30">2009</div>
+            <h4 class="font-semibold text-slate-900 dark:text-white">Запуск сети Bitcoin</h4>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Намайнен генезис-блок. Появляется первая работающая криптовалюта.</p>
+          </div>
+          <div class="step-line relative pl-16">
+            <div class="absolute left-0 top-0 w-12 h-12 rounded-2xl bg-purple-500 text-white grid place-items-center font-bold shadow-lg shadow-purple-500/30">2015</div>
+            <h4 class="font-semibold text-slate-900 dark:text-white">Запуск Ethereum</h4>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Появляются смарт-контракты — программируемые соглашения внутри блокчейна.</p>
+          </div>
+          <div class="step-line relative pl-16">
+            <div class="absolute left-0 top-0 w-12 h-12 rounded-2xl bg-emerald-500 text-white grid place-items-center font-bold shadow-lg shadow-emerald-500/30">2021</div>
+            <h4 class="font-semibold text-slate-900 dark:text-white">Закон о ЦФА в России</h4>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Вступает в силу ФЗ № 259-ФЗ «О цифровых финансовых активах, цифровой валюте...».</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIGITAL ASSETS -->
+  <section id="assets" class="py-24 bg-white dark:bg-[#0b1020]">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="max-w-3xl mx-auto text-center reveal">
+        <div class="inline-block text-xs font-semibold text-brand-700 dark:text-brand-400 tracking-wider uppercase mb-3">Раздел 2</div>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white">Цифровые активы</h2>
+        <p class="mt-4 text-lg text-slate-600 dark:text-slate-400">
+          Все цифровые активы делятся на несколько категорий. Курсы ниже обновляются автоматически из открытых источников.
+        </p>
+      </div>
+
+      <!-- Filters -->
+      <div class="mt-10 flex flex-wrap items-center justify-center gap-2" id="assetFilters">
+        <button data-filter="all" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-brand-600 text-white">Все</button>
+        <button data-filter="coin" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-white/10">Монеты</button>
+        <button data-filter="platform" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-white/10">Платформы</button>
+        <button data-filter="stable" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-white/10">Стейблкоины</button>
+      </div>
+
+      <!-- Asset cards -->
+      <div id="assetGrid" class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- BTC -->
+        <article class="asset-card card rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 p-6" data-cat="coin" data-id="bitcoin">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-2xl bg-orange-100 dark:bg-orange-500/20 grid place-items-center text-2xl text-orange-500 font-bold">₿</div>
+              <div>
+                <div class="font-bold text-slate-900 dark:text-white">Bitcoin</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">BTC · Монета</div>
+              </div>
+            </div>
+            <span class="text-xs px-2 py-1 rounded-md bg-orange-50 dark:bg-orange-500/10 text-orange-600 dark:text-orange-400 font-medium">PoW</span>
+          </div>
+          <p class="mt-4 text-sm text-slate-600 dark:text-slate-400">Первая криптовалюта в мире. Часто называется «цифровым золотом» из-за ограниченной эмиссии в 21 млн монет.</p>
+          <div class="mt-5 flex items-center justify-between">
+            <div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 uppercase tracking-wider">Курс</div>
+              <div class="font-mono font-bold text-slate-900 dark:text-white text-lg" data-price>—</div>
+            </div>
+            <div class="text-right">
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 uppercase tracking-wider">24ч</div>
+              <div class="font-mono font-semibold" data-change>—</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ETH -->
+        <article class="asset-card card rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 p-6" data-cat="platform" data-id="ethereum">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-2xl bg-indigo-100 dark:bg-indigo-500/20 grid place-items-center text-2xl text-indigo-600 font-bold">⟠</div>
+              <div>
+                <div class="font-bold text-slate-900 dark:text-white">Ethereum</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">ETH · Платформа</div>
+              </div>
+            </div>
+            <span class="text-xs px-2 py-1 rounded-md bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 font-medium">PoS</span>
+          </div>
+          <p class="mt-4 text-sm text-slate-600 dark:text-slate-400">Платформа для смарт-контрактов и децентрализованных приложений. Основа большинства DeFi-протоколов и NFT.</p>
+          <div class="mt-5 flex items-center justify-between">
+            <div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 uppercase tracking-wider">Курс</div>
+              <div class="font-mono font-bold text-slate-900 dark:text-white text-lg" data-price>—</div>
+            </div>
+            <div class="text-right">
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 uppercase tracking-wider">24ч</div>
+              <div class="font-mono font-semibold" data-change>—</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- USDT -->
+        <article class="asset-card card rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 p-6" data-cat="stable" data-id="tether">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-2xl bg-emerald-100 dark:bg-emerald-500/20 grid place-items-center text-xl text-emerald-600 font-bold">₮</div>
+              <div>
+                <div class="font-bold text-slate-900 dark:text-white">Tether</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">USDT · Стейблкоин</div>
+              </div>
+            </div>
+            <span class="text-xs px-2 py-1 rounded-md bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-medium">USD&nbsp;1:1</span>
+          </div>
+          <p class="mt-4 text-sm text-slate-600 dark:text-slate-400">Самый распространённый стейблкоин. Стоимость привязана к доллару США. Часто используется как «тихая гавань».</p>
+          <div class="mt-5 flex items-center justify-between">
+            <div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 uppercase tracking-wider">Курс</div>
+              <div class="font-mono font-bold text-slate-900 dark:text-white text-lg" data-price>—</div>
+            </div>
+            <div class="text-right">
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 uppercase tracking-wider">24ч</div>
+              <div class="font-mono font-semibold" data-change>—</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- USDC -->
+        <article class="asset-card card rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 p-6" data-cat="stable" data-id="usd-coin">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-2xl bg-blue-100 dark:bg-blue-500/20 grid place-items-center text-xl text-blue-600 font-bold">$</div>
+              <div>
+                <div class="font-bold text-slate-900 dark:text-white">USD Coin</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">USDC · Стейблкоин</div>
+              </div>
+            </div>
+            <span class="text-xs px-2 py-1 rounded-md bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 font-medium">USD&nbsp;1:1</span>
+          </div>
+          <p class="mt-4 text-sm text-slate-600 dark:text-slate-400">Регулируемый стейблкоин от консорциума Centre. Каждая монета обеспечена резервами в долларах и краткосрочных гособлигациях США.</p>
+          <div class="mt-5 flex items-center justify-between">
+            <div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 uppercase tracking-wider">Курс</div>
+              <div class="font-mono font-bold text-slate-900 dark:text-white text-lg" data-price>—</div>
+            </div>
+            <div class="text-right">
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 uppercase tracking-wider">24ч</div>
+              <div class="font-mono font-semibold" data-change>—</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- SOL -->
+        <article class="asset-card card rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 p-6" data-cat="platform" data-id="solana">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-2xl bg-purple-100 dark:bg-purple-500/20 grid place-items-center text-2xl text-purple-600 font-bold">◎</div>
+              <div>
+                <div class="font-bold text-slate-900 dark:text-white">Solana</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">SOL · Платформа</div>
+              </div>
+            </div>
+            <span class="text-xs px-2 py-1 rounded-md bg-purple-50 dark:bg-purple-500/10 text-purple-600 dark:text-purple-400 font-medium">PoH</span>
+          </div>
+          <p class="mt-4 text-sm text-slate-600 dark:text-slate-400">Высокопроизводительный блокчейн с собственным механизмом Proof-of-History. Известен низкими комиссиями.</p>
+          <div class="mt-5 flex items-center justify-between">
+            <div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 uppercase tracking-wider">Курс</div>
+              <div class="font-mono font-bold text-slate-900 dark:text-white text-lg" data-price>—</div>
+            </div>
+            <div class="text-right">
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 uppercase tracking-wider">24ч</div>
+              <div class="font-mono font-semibold" data-change>—</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- TON -->
+        <article class="asset-card card rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 p-6" data-cat="platform" data-id="the-open-network">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-2xl bg-sky-100 dark:bg-sky-500/20 grid place-items-center text-xl text-sky-600 font-bold">◇</div>
+              <div>
+                <div class="font-bold text-slate-900 dark:text-white">Toncoin</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">TON · Платформа</div>
+              </div>
+            </div>
+            <span class="text-xs px-2 py-1 rounded-md bg-sky-50 dark:bg-sky-500/10 text-sky-600 dark:text-sky-400 font-medium">PoS</span>
+          </div>
+          <p class="mt-4 text-sm text-slate-600 dark:text-slate-400">Сеть The Open Network, развиваемая сообществом. Изначально проектировалась как масштабируемый блокчейн.</p>
+          <div class="mt-5 flex items-center justify-between">
+            <div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 uppercase tracking-wider">Курс</div>
+              <div class="font-mono font-bold text-slate-900 dark:text-white text-lg" data-price>—</div>
+            </div>
+            <div class="text-right">
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 uppercase tracking-wider">24ч</div>
+              <div class="font-mono font-semibold" data-change>—</div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <p class="mt-6 text-center text-xs text-slate-500 dark:text-slate-400">
+        Источник данных: открытое API CoinGecko. Информация приведена в ознакомительных целях и не является рекомендацией.
+      </p>
+    </div>
+  </section>
+
+  <!-- BLOCKCHAIN -->
+  <section id="blockchain" class="py-24 bg-slate-50 dark:bg-[#0b1020] relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="max-w-3xl mx-auto text-center reveal">
+        <div class="inline-block text-xs font-semibold text-brand-700 dark:text-brand-400 tracking-wider uppercase mb-3">Раздел 3</div>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white">Как работает блокчейн</h2>
+        <p class="mt-4 text-lg text-slate-600 dark:text-slate-400">
+          Блокчейн — это связанная цепочка блоков. Каждый блок содержит хеш предыдущего, поэтому изменить уже записанные данные практически невозможно.
+        </p>
+      </div>
+
+      <!-- Visual chain -->
+      <div class="mt-12 reveal">
+        <div class="flex items-center justify-center gap-3 overflow-x-auto no-scrollbar pb-3">
+          <div class="shrink-0 w-44 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 p-4 shadow-sm">
+            <div class="text-[10px] uppercase text-slate-500 tracking-wider">Block #1</div>
+            <div class="font-mono text-xs mt-1 text-slate-900 dark:text-white truncate">0x9f3a…1c</div>
+            <div class="mt-3 text-[11px] text-slate-500">prev: 0x000…00</div>
+            <div class="text-[11px] text-slate-500">tx: 1 240</div>
+          </div>
+          <i class="fa-solid fa-link text-brand-500"></i>
+          <div class="shrink-0 w-44 rounded-2xl border border-brand-200 dark:border-brand-500/30 bg-white dark:bg-white/5 p-4 shadow-md ring-1 ring-brand-500/20">
+            <div class="text-[10px] uppercase text-brand-600 dark:text-brand-400 tracking-wider">Block #2</div>
+            <div class="font-mono text-xs mt-1 text-slate-900 dark:text-white truncate">0x5a1c…b4</div>
+            <div class="mt-3 text-[11px] text-slate-500">prev: 0x9f3a…1c</div>
+            <div class="text-[11px] text-slate-500">tx: 2 030</div>
+          </div>
+          <i class="fa-solid fa-link text-brand-500"></i>
+          <div class="shrink-0 w-44 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 p-4 shadow-sm">
+            <div class="text-[10px] uppercase text-slate-500 tracking-wider">Block #3</div>
+            <div class="font-mono text-xs mt-1 text-slate-900 dark:text-white truncate">0xe72f…a9</div>
+            <div class="mt-3 text-[11px] text-slate-500">prev: 0x5a1c…b4</div>
+            <div class="text-[11px] text-slate-500">tx: 1 870</div>
+          </div>
+          <i class="fa-solid fa-link text-brand-500"></i>
+          <div class="shrink-0 w-44 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 p-4 shadow-sm">
+            <div class="text-[10px] uppercase text-slate-500 tracking-wider">Block #4</div>
+            <div class="font-mono text-xs mt-1 text-slate-900 dark:text-white truncate">0x118d…3c</div>
+            <div class="mt-3 text-[11px] text-slate-500">prev: 0xe72f…a9</div>
+            <div class="text-[11px] text-slate-500">tx: 2 510</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-14 grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="card rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 p-6 reveal">
+          <div class="text-3xl font-bold text-brand-600 dark:text-brand-400">01</div>
+          <h4 class="mt-3 font-semibold text-slate-900 dark:text-white">Транзакция</h4>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Пользователь подписывает операцию приватным ключом и отправляет её в сеть.</p>
+        </div>
+        <div class="card rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 p-6 reveal">
+          <div class="text-3xl font-bold text-brand-600 dark:text-brand-400">02</div>
+          <h4 class="mt-3 font-semibold text-slate-900 dark:text-white">Проверка</h4>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Узлы проверяют корректность подписи и наличие средств у отправителя.</p>
+        </div>
+        <div class="card rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 p-6 reveal">
+          <div class="text-3xl font-bold text-brand-600 dark:text-brand-400">03</div>
+          <h4 class="mt-3 font-semibold text-slate-900 dark:text-white">Блок</h4>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Валидаторы или майнеры собирают транзакции в блок согласно протоколу консенсуса.</p>
+        </div>
+        <div class="card rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 p-6 reveal">
+          <div class="text-3xl font-bold text-brand-600 dark:text-brand-400">04</div>
+          <h4 class="mt-3 font-semibold text-slate-900 dark:text-white">Запись</h4>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Блок добавляется в цепочку. Все узлы сети синхронизируют новое состояние.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="py-24 bg-white dark:bg-[#0b1020]">
+    <div class="max-w-4xl mx-auto px-6">
+      <div class="text-center reveal">
+        <div class="inline-block text-xs font-semibold text-brand-700 dark:text-brand-400 tracking-wider uppercase mb-3">Раздел 4</div>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white">Вопросы и ответы</h2>
+        <p class="mt-4 text-lg text-slate-600 dark:text-slate-400">Самые частые вопросы новичков. Используйте поиск, чтобы быстро найти нужный ответ.</p>
+      </div>
+
+      <div class="mt-8 relative reveal">
+        <input id="faqSearch" type="search" placeholder="Поиск по вопросам…"
+          class="w-full rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 px-5 py-4 pr-12 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+        <i class="fa-solid fa-magnifying-glass absolute right-5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+      </div>
+
+      <div id="faqList" class="mt-8 space-y-3">
+        <details class="faq-item group rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 p-1">
+          <summary class="flex items-center justify-between gap-4 p-5">
+            <span class="font-semibold text-slate-900 dark:text-white">Можно ли заработать на криптовалюте?</span>
+            <span class="faq-icon w-8 h-8 grid place-items-center rounded-lg bg-brand-50 dark:bg-brand-500/10 text-brand-600 dark:text-brand-400 shrink-0">
+              <i class="fa-solid fa-plus"></i>
+            </span>
+          </summary>
+          <div class="px-5 pb-5 text-sm text-slate-600 dark:text-slate-400">
+            Криптовалюта — высокорискованный актив. Кто-то получает прибыль, кто-то теряет средства. Результат зависит от множества факторов и не гарантирован. Сайт не даёт инвестиционных рекомендаций.
+          </div>
+        </details>
+        <details class="faq-item group rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 p-1">
+          <summary class="flex items-center justify-between gap-4 p-5">
+            <span class="font-semibold text-slate-900 dark:text-white">Что такое майнинг?</span>
+            <span class="faq-icon w-8 h-8 grid place-items-center rounded-lg bg-brand-50 dark:bg-brand-500/10 text-brand-600 dark:text-brand-400 shrink-0">
+              <i class="fa-solid fa-plus"></i>
+            </span>
+          </summary>
+          <div class="px-5 pb-5 text-sm text-slate-600 dark:text-slate-400">
+            Майнинг — процесс поддержания работы блокчейна с алгоритмом Proof-of-Work. Майнеры решают вычислительные задачи, формируют блоки и за это получают вознаграждение в виде новых монет.
+          </div>
+        </details>
+        <details class="faq-item group rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 p-1">
+          <summary class="flex items-center justify-between gap-4 p-5">
+            <span class="font-semibold text-slate-900 dark:text-white">Где хранить цифровые активы?</span>
+            <span class="faq-icon w-8 h-8 grid place-items-center rounded-lg bg-brand-50 dark:bg-brand-500/10 text-brand-600 dark:text-brand-400 shrink-0">
+              <i class="fa-solid fa-plus"></i>
+            </span>
+          </summary>
+          <div class="px-5 pb-5 text-sm text-slate-600 dark:text-slate-400">
+            Для хранения используются криптокошельки. Они бывают аппаратными (наиболее безопасные), мобильными, десктопными и веб-кошельками. Выбор зависит от задач и суммы.
+          </div>
+        </details>
+        <details class="faq-item group rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 p-1">
+          <summary class="flex items-center justify-between gap-4 p-5">
+            <span class="font-semibold text-slate-900 dark:text-white">Что такое смарт-контракт?</span>
+            <span class="faq-icon w-8 h-8 grid place-items-center rounded-lg bg-brand-50 dark:bg-brand-500/10 text-brand-600 dark:text-brand-400 shrink-0">
+              <i class="fa-solid fa-plus"></i>
+            </span>
+          </summary>
+          <div class="px-5 pb-5 text-sm text-slate-600 dark:text-slate-400">
+            Смарт-контракт — это программа на блокчейне, которая автоматически выполняет условия соглашения. Применяется в DeFi, NFT, играх и многих других направлениях.
+          </div>
+        </details>
+        <details class="faq-item group rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 p-1">
+          <summary class="flex items-center justify-between gap-4 p-5">
+            <span class="font-semibold text-slate-900 dark:text-white">Чем отличаются PoW и PoS?</span>
+            <span class="faq-icon w-8 h-8 grid place-items-center rounded-lg bg-brand-50 dark:bg-brand-500/10 text-brand-600 dark:text-brand-400 shrink-0">
+              <i class="fa-solid fa-plus"></i>
+            </span>
+          </summary>
+          <div class="px-5 pb-5 text-sm text-slate-600 dark:text-slate-400">
+            Proof-of-Work полагается на вычислительные мощности (как в Bitcoin). Proof-of-Stake — на стейкинг монет (как в Ethereum после The Merge). PoS обычно потребляет существенно меньше энергии.
+          </div>
+        </details>
+        <details class="faq-item group rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 p-1">
+          <summary class="flex items-center justify-between gap-4 p-5">
+            <span class="font-semibold text-slate-900 dark:text-white">Регулируется ли криптовалюта в России?</span>
+            <span class="faq-icon w-8 h-8 grid place-items-center rounded-lg bg-brand-50 dark:bg-brand-500/10 text-brand-600 dark:text-brand-400 shrink-0">
+              <i class="fa-solid fa-plus"></i>
+            </span>
+          </summary>
+          <div class="px-5 pb-5 text-sm text-slate-600 dark:text-slate-400">
+            Да. С 2021 года действует ФЗ № 259-ФЗ «О цифровых финансовых активах, цифровой валюте и о внесении изменений в отдельные законодательные акты Российской Федерации».
+          </div>
+        </details>
+        <details class="faq-item group rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 p-1">
+          <summary class="flex items-center justify-between gap-4 p-5">
+            <span class="font-semibold text-slate-900 dark:text-white">Что такое сид-фраза и зачем она нужна?</span>
+            <span class="faq-icon w-8 h-8 grid place-items-center rounded-lg bg-brand-50 dark:bg-brand-500/10 text-brand-600 dark:text-brand-400 shrink-0">
+              <i class="fa-solid fa-plus"></i>
+            </span>
+          </summary>
+          <div class="px-5 pb-5 text-sm text-slate-600 dark:text-slate-400">
+            Сид-фраза (seed phrase) — набор из 12–24 слов, который позволяет восстановить криптокошелёк. Её нельзя сообщать никому: тот, кто знает фразу, получает полный доступ к активам.
+          </div>
+        </details>
+      </div>
+      <div id="faqEmpty" class="hidden mt-8 text-center text-slate-500 dark:text-slate-400 text-sm">Ничего не найдено. Попробуйте изменить запрос.</div>
+    </div>
+  </section>
+
+  <!-- LEGAL -->
+  <section class="py-16 bg-white dark:bg-[#0b1020] border-t-4 border-brand-500">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="rounded-3xl bg-gradient-to-br from-brand-50 to-sky-50 dark:from-white/5 dark:to-white/[0.02] border border-brand-200 dark:border-white/10 p-8 md:p-10">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-12 h-12 grid place-items-center rounded-2xl bg-brand-600 text-white text-xl shadow-lg shadow-brand-500/30">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 dark:text-white">Важная информация для посетителей</h3>
+        </div>
+        <div class="grid md:grid-cols-2 gap-8 text-sm">
+          <div class="space-y-5">
+            <div>
+              <strong class="block text-slate-900 dark:text-white">Сайт носит исключительно информационный характер.</strong>
+              <p class="text-slate-600 dark:text-slate-400 mt-1.5">Мы не предлагаем купить, продать или инвестировать в какие-либо цифровые активы.</p>
+            </div>
+            <div>
+              <strong class="block text-slate-900 dark:text-white">Не является финансовой или инвестиционной рекомендацией.</strong>
+              <p class="text-slate-600 dark:text-slate-400 mt-1.5">Все материалы — образовательные. Решения о действиях с активами принимаются пользователем самостоятельно.</p>
+            </div>
+          </div>
+          <div class="space-y-5">
+            <div>
+              <strong class="block text-slate-900 dark:text-white">Высокий риск потери денежных средств.</strong>
+              <p class="text-slate-600 dark:text-slate-400 mt-1.5">Цифровые активы волатильны. Прошлые результаты не гарантируют доход в будущем.</p>
+            </div>
+            <div class="text-xs text-slate-500 dark:text-slate-500 pt-4 border-t border-brand-200/60 dark:border-white/10">
+              Информация на сайте основана на открытых источниках и не является рекламой финансовых услуг или цифровых активов.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-900 dark:bg-black text-slate-400 py-14">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid md:grid-cols-4 gap-10">
+        <div class="md:col-span-2">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-brand-600 to-sky-500 grid place-items-center text-white font-bold">
+              <i class="fa-solid fa-link-slash"></i>
+            </div>
+            <div class="text-white font-bold text-lg">CryptoInfo</div>
+          </div>
+          <p class="mt-4 text-sm max-w-md">
+            Информационный портал о технологиях блокчейн и цифровых активах. Никаких продаж, никаких советов — только знания.
+          </p>
+        </div>
+        <div>
+          <div class="text-white font-semibold mb-3">Разделы</div>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#what-is" class="hover:text-white">Что такое криптовалюта</a></li>
+            <li><a href="#assets" class="hover:text-white">Цифровые активы</a></li>
+            <li><a href="#blockchain" class="hover:text-white">Как работает блокчейн</a></li>
+            <li><a href="#faq" class="hover:text-white">Вопросы и ответы</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="text-white font-semibold mb-3">Темы</div>
+          <ul class="space-y-2 text-sm">
+            <li>Bitcoin · Ethereum</li>
+            <li>USDT · USDC</li>
+            <li>Solana · Toncoin</li>
+            <li>Смарт-контракты</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-12 pt-8 border-t border-white/10 text-xs text-slate-500 flex flex-col md:flex-row gap-3 justify-between">
+        <p>© 2025 CryptoInfo. Все материалы размещены исключительно в ознакомительных целях.</p>
+        <p>Не являемся биржей, обменником, инвестиционным фондом или финансовым посредником.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BACK TO TOP -->
+  <button id="toTop" class="fixed bottom-6 right-6 w-12 h-12 rounded-2xl bg-brand-600 text-white grid place-items-center shadow-lg shadow-brand-500/40 opacity-0 pointer-events-none transition hover:bg-brand-700 z-40" aria-label="Наверх">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <script>
+    // ============================== THEME ==============================
+    const themeToggle = document.getElementById('themeToggle');
+    const root = document.documentElement;
+    const stored = localStorage.getItem('theme');
+    if (stored === 'dark' || (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      root.classList.add('dark');
+    }
+    themeToggle.addEventListener('click', () => {
+      root.classList.toggle('dark');
+      localStorage.setItem('theme', root.classList.contains('dark') ? 'dark' : 'light');
+    });
+
+    // ============================== MOBILE MENU ==============================
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // ============================== SCROLL PROGRESS + BACK-TO-TOP ==============================
+    const progress = document.getElementById('scrollProgress');
+    const toTop = document.getElementById('toTop');
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const scrolled = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+      progress.style.width = scrolled + '%';
+      if (h.scrollTop > 600) {
+        toTop.classList.remove('opacity-0', 'pointer-events-none');
+        toTop.classList.add('opacity-100');
+      } else {
+        toTop.classList.add('opacity-0', 'pointer-events-none');
+        toTop.classList.remove('opacity-100');
+      }
+    });
+    toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // ============================== REVEAL ON SCROLL ==============================
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // ============================== ASSET FILTERS ==============================
+    document.getElementById('assetFilters').addEventListener('click', e => {
+      const btn = e.target.closest('.filter-btn');
+      if (!btn) return;
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        b.classList.remove('bg-brand-600', 'text-white');
+        b.classList.add('bg-slate-100', 'dark:bg-white/5', 'text-slate-700', 'dark:text-slate-300');
+      });
+      btn.classList.add('bg-brand-600', 'text-white');
+      btn.classList.remove('bg-slate-100', 'dark:bg-white/5', 'text-slate-700', 'dark:text-slate-300');
+
+      const f = btn.dataset.filter;
+      document.querySelectorAll('.asset-card').forEach(card => {
+        card.style.display = (f === 'all' || card.dataset.cat === f) ? '' : 'none';
+      });
+    });
+
+    // ============================== FAQ SEARCH ==============================
+    const faqSearch = document.getElementById('faqSearch');
+    const faqEmpty = document.getElementById('faqEmpty');
+    faqSearch.addEventListener('input', () => {
+      const q = faqSearch.value.trim().toLowerCase();
+      let visible = 0;
+      document.querySelectorAll('.faq-item').forEach(item => {
+        const text = item.innerText.toLowerCase();
+        const match = text.includes(q);
+        item.style.display = match ? '' : 'none';
+        if (match) visible++;
+      });
+      faqEmpty.classList.toggle('hidden', visible !== 0);
+    });
+
+    // ============================== LIVE PRICES (CoinGecko) ==============================
+    const COINS = {
+      bitcoin:          { sym: 'BTC', name: 'Bitcoin' },
+      ethereum:         { sym: 'ETH', name: 'Ethereum' },
+      tether:           { sym: 'USDT', name: 'Tether' },
+      'usd-coin':       { sym: 'USDC', name: 'USD Coin' },
+      solana:           { sym: 'SOL', name: 'Solana' },
+      'the-open-network': { sym: 'TON', name: 'Toncoin' },
+      'chainlink':      { sym: 'LINK', name: 'Chainlink' },
+      'avalanche-2':    { sym: 'AVAX', name: 'Avalanche' },
+    };
+
+    const fmtUsd = v => {
+      if (v == null) return '—';
+      if (v >= 1000) return '$' + v.toLocaleString('en-US', { maximumFractionDigits: 0 });
+      if (v >= 1) return '$' + v.toLocaleString('en-US', { maximumFractionDigits: 2 });
+      return '$' + v.toLocaleString('en-US', { maximumFractionDigits: 4 });
+    };
+    const fmtPct = v => {
+      if (v == null) return '—';
+      const sign = v >= 0 ? '+' : '';
+      return sign + v.toFixed(2) + '%';
+    };
+
+    async function loadPrices() {
+      const ids = Object.keys(COINS).join(',');
+      const url = `https://api.coingecko.com/api/v3/simple/price?ids=${ids}&vs_currencies=usd&include_24hr_change=true`;
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('network');
+        const data = await res.json();
+
+        // Update asset cards
+        document.querySelectorAll('.asset-card').forEach(card => {
+          const id = card.dataset.id;
+          const d = data[id];
+          if (!d) return;
+          const priceEl = card.querySelector('[data-price]');
+          const changeEl = card.querySelector('[data-change]');
+          priceEl.textContent = fmtUsd(d.usd);
+          changeEl.textContent = fmtPct(d.usd_24h_change);
+          changeEl.className = 'font-mono font-semibold ' +
+            ((d.usd_24h_change ?? 0) >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400');
+        });
+
+        // Build ticker
+        const items = Object.entries(COINS).map(([id, meta]) => {
+          const d = data[id];
+          if (!d) return '';
+          const change = d.usd_24h_change ?? 0;
+          const cls = change >= 0 ? 'text-emerald-500' : 'text-rose-500';
+          const arrow = change >= 0 ? '▲' : '▼';
+          return `
+            <div class="px-6 flex items-center gap-2 whitespace-nowrap">
+              <span class="font-bold text-slate-900 dark:text-white">${meta.sym}</span>
+              <span class="text-slate-700 dark:text-slate-300">${fmtUsd(d.usd)}</span>
+              <span class="${cls}">${arrow} ${Math.abs(change).toFixed(2)}%</span>
+              <span class="text-slate-300 dark:text-slate-700">|</span>
+            </div>
+          `;
+        }).join('');
+        // duplicate for seamless loop
+        document.getElementById('tickerTrack').innerHTML = items + items;
+      } catch (err) {
+        document.getElementById('tickerTrack').innerHTML =
+          '<div class="px-6 text-slate-400">Курсы временно недоступны. Информация носит справочный характер.</div>';
+      }
+    }
+    loadPrices();
+    setInterval(loadPrices, 60_000);
+
+    // ============================== ACTIVE SECTION ON SCROLL ==============================
+    const sections = ['what-is', 'assets', 'blockchain', 'faq'].map(id => document.getElementById(id));
+    const links = document.querySelectorAll('header nav a[href^="#"]');
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY + 120;
+      let active = null;
+      sections.forEach(s => { if (s && s.offsetTop <= y) active = s.id; });
+      links.forEach(l => {
+        const isActive = l.getAttribute('href') === '#' + active;
+        l.classList.toggle('text-brand-700', isActive);
+        l.classList.toggle('dark:text-brand-400', isActive);
+        l.classList.toggle('bg-brand-50', isActive);
+        l.classList.toggle('dark:bg-white/5', isActive);
+      });
+    });
+  </script>
+</body>
+</html>
